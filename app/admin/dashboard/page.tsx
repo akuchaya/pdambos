@@ -1,4 +1,3 @@
-
 import  GetMeApi from "@/services/getMe"
 import { Data,getMe } from "@/types/getMe"
 import { redirect } from "next/navigation"
@@ -7,6 +6,7 @@ const DashboardPage = async () => {
   let name = "";
   let role = "";
   const response = await GetMeApi()
+  console.log(response);
   if (!response.status){
     redirect('/admin/login')
   } else {
@@ -27,4 +27,4 @@ const DashboardPage = async () => {
   )
 }
 
-export default DashboardPage  
+export default DashboardPage

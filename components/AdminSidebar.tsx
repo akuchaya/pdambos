@@ -56,6 +56,9 @@ const AdminSidebar = ({children}: AdminSidebarProps)=>{
           <Link href="/admin/settings" className="block p-2 rounded hover:bg-gray-700">
             Settings
           </Link>
+          <Link href="/admin/bills" className="block p-2 rounded hover:bg-gray-700">
+            Bills
+          </Link>
         </nav>
       </aside>
       <div className="w-full">

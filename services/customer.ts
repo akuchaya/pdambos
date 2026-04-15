@@ -7,10 +7,17 @@ type ResponseData = {
     message: string
     data?: Customer[]
 }
-export const GetCustomerApi = async (): Promise<ResponseData> => {
+
+type GetCustomerParams = {
+    page?: number
+    quantity?: number
+    search?: string
+}
+
+export const GetCustomerApi = async ({ page = 1, quantity = 10, search = "" }: GetCustomerParams = {}): Promise<ResponseData> => {
     try {
         const token = await getServerCookie("token");
-        const response = await axios.get(`${BASE_API_URL}/customers?page=1&quantity=10&search=`, { 
+        const response = await axios.get(`${BASE_API_URL}/customers?page=${page}&quantity=${quantity}&search=${encodeURIComponent(search)}`, { 
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -63,9 +70,10 @@ export const CreateUpdateCustomer = async (id: number | undefined, customerData:
         }
     }
     catch (error : any) {
+        const errorMessage = error?.response?.data?.message || error?.message || "Unknown error";
         return {
             status: false,
-            message: `Failed to ${id ? "update" : "add"} customer. ${error.response.data.message || "Unknown error"}`,
+            message: `Failed to ${id ? "update" : "add"} customer. ${errorMessage}`,
         };
     }
 }

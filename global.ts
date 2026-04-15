@@ -1,2 +1,2 @@
-export const BASE_API_URL = process.env.NEXT_PUBLIC_BASE_URL|| ""
-export const APP_KEY = process.env.NEXT_PUBLIC_APP_KEY || ""
+export const BASE_API_URL = process.env.NEXT_PUBLIC_BASE_URL|| "https://learn.smktelkom-mlg.sch.id/pdam"
+export const APP_KEY = process.env.NEXT_PUBLIC_APP_KEY || "87695e1ac32d5efd05f6a25df94914a924b60f97"
